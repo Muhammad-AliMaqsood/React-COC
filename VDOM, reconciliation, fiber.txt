@@ -1,0 +1,67 @@
+the story
+DOM browser mein HTML ki tree-like representation hoti hai. Jab webpage par koi change hota hai, zaroori nahi ke poora page reload ho. JavaScript ki help se specific DOM elements bhi update kiye ja sakte hain. React ne isi process ko declarative approach ke through manage karna easy banaya.
+
+React apni taraf UI ki ek in-memory representation maintain karta hai, jise Virtual DOM kehte hain. Is tarah React ke paas previous UI aur new UI ki representations hoti hain. Jab state ya props change hotay hain, React new UI representation calculate karta hai. Reconciliation woh process hai jisme React previous aur new UI trees ko compare karke determine karta hai ke actual DOM mein kya changes karne hain.
+
+Lekin complex applications mein rendering ka saara kaam synchronously karna problematic ho sakta tha, kyun ke JavaScript main thread par chalti hai. Isi problem ko better handle karne ke liye React Fiber architecture introduce hui. Fiber reconciliation ko chotay units of work mein divide karti hai, jisse React work ko pause, resume, prioritize, reschedule ya unnecessary hone par abandon kar sakta hai. Is tarah urgent updates, jaise user input, ko less urgent work ke muqable mein priority di ja sakti hai.
+
+Finally, React ke update process mein Render Phase woh stage hai jahan React calculate karta hai ke kya changes hone chahiye. Commit Phase mein React woh required changes actual DOM par apply karta hai, jiske baad browser updated UI display karta hai
+
+
+
+State / Props Change
+then
+Render Phase
+then
+
+New UI calculate hoti hai
+then
+
+Reconciliation (Fiber)
+then
+
+Previous aur new UI compare hoti hain
+then
+
+Commit Phase
+then
+
+Required DOM changes apply hotay hain
+then
+
+Updated UI in Browser
+
+
+React UI update — complete picture
+1. State update
+   
+   setState ya setCount se update request hoti hai.
+2. React render work
+   
+   React components execute karta hai aur next UI representation calculate karta hai.
+3. Fiber
+   
+   React work ko units mein represent aur manage karta hai.
+4. Reconciliation
+   
+   Previous aur new tree compare karke required changes determine karta hai.
+5. Scheduling
+   
+   React decide kar sakta hai ke work kis priority se aur kab perform karna hai.
+6. Commit
+   
+   Required changes actual rendering environment mein apply hoti hain.
+7. Browser update
+   
+   Browser updated UI display karta hai.
+
+Interview ke liye important definitions
+Question	Short answer
+What is Virtual DOM?	UI ki in-memory representation.
+What is Reconciliation?	Previous aur new UI trees compare karne ka algorithm.
+What is React Fiber?	React ke reconciliation architecture ki reimplementation.
+What is a Fiber?	React mein ek unit of work represent karne wala object.
+What is Incremental Rendering?	Rendering work ko smaller units mein divide karke process karna.
+What is Scheduling?	Decide karna ke work kab aur kis priority se perform hoga.
+Why are keys used?	List items ki identity track karne ke liye.
+What is Hydration?	Existing server-rendered HTML ko React ke saath interactive banana.
